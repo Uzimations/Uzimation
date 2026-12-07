@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uzimations</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    nav button {
+      background: transparent;
+      color: white;
+      border: 0;
+      padding: 8px 10px;
+      margin: 2px 5px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    nav button:hover,
+    nav button.selected {
+      text-decoration: underline;
+    }
+
+    .site-banner {
+      display: block;
+      width: min(100%, 900px);
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img class="site-banner" src="banner.png" alt="Uzimations">
+    <p>Animations, FNAF music, and Minecraft videos!</p>
+  </header>
+
+  <nav>
+    <button class="selected" onclick="showPage('home', this)">Home</button>
+    <button onclick="showPage('videos', this)">Videos</button>
+    <button onclick="showPage('music', this)">We Know Your Fears</button>
+    <button onclick="showPage('posts', this)">Posts</button>
+    <button onclick="showPage('gaming', this)">Gaming</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <div id="home" class="page active">
+      <section>
+        <h2>About the Channel</h2>
+        <p>
+Hello welcome to Uzimations lts about animation about Fnaf and other stuff and about some games too but if l dont upload a long time lts school work probaly or a animation
+        </p>
+      </section>
+
+      <section>
+        <h2>What You’ll Find Here</h2>
+        <ul>
+          <li>Minecraft Animations</li>
+          <li>Gaming Videos</li>
+          <li>Member's Exclusives</li>
+        </ul>
+
+        <div class="coming-soon">
+          <strong>Coming soon:</strong> We know your fears Trailer
+        </div>
+      </section>
+    </div>
+
+    <!-- VIDEOS -->
+    <div id="videos" class="page">
+      <section>
+        <h2>Videos</h2>
+        <div class="coming-soon">
+          <strong>Coming soon:</strong> We know your fears Trailer!
+        </div>
+      </section>
+    </div>
+
+    <!-- MUSIC -->
+    <div id="music" class="page">
+      <section>
+        <h2>Songs for We Know Your Fears</h2>
+        <ol>
+          <li>Afton Family Remix by APangrypiggy</li>
+          <li> lts be soon long remix by APangrypiggy</li>
+          <li>Revenge by  Rezyon & ZombieWarsSMT</li>
+          <li>let me out by APangrypiggy</li>
+          <li>We know what scares you</li>
+        </ol>
+
+        <p class="note">The song choices may change.</p>
+      </section>
+    </div>
+
+    <!-- POSTS -->
+    <div id="posts" class="page">
+      <section>
+        <h2>Community Posts</h2>
+        <p class="note">Posts are saved in this browser on this device.</p>
+
+        <form id="post-form">
+          <input
+            id="post-title"
+            type="text"
+            placeholder="Post title"
+            maxlength="80"
+            required
+          >
+
+          <textarea
+            id="post-message"
+            placeholder="Write your post..."
+            maxlength="1000"
+            required
+          ></textarea>
+
+          <button type="submit">Publish Post</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Recent Posts</h2>
+        <div id="posts-list"></div>
+      </section>
+    </div>
+
+    <!-- GAMING -->
+    <div id="gaming" class="page">
+      <section>
+        <h2>My Games</h2>
+        <ul>
+          <li>Roblox</li>
+          <li>Minecraft</li>
+          <li>Fortnite</li>
+          <li>GTA 5</li>
+          <li>GTA 6</li>
+          <li>GTA 4</li>
+          <li>Stumble Guys</li>
+          <li>Fall Guys</li>
+          <li>Rec Room: A New Semester</li>
+          <li>Family Time</li>
+          <li>Garry’s Mod</li>
+          <li>Hello Neighbor</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Thanks for visiting Uzimations!</p>
+  </footer>
+
+  <script>
+    function showPage(pageId, button) {
+      document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+      });
+
+      document.getElementById(pageId).classList.add("active");
+
+      document.querySelectorAll("nav button").forEach(function(navButton) {
+        navButton.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      window.scrollTo(0, 0);
+    }
+
+    const postForm = document.getElementById("post-form");
+    const postsList = document.getElementById("posts-list");
+    let posts = JSON.parse(localStorage.getItem("uzimationsPosts") || "[]");
+
+    function displayPosts() {
+      postsList.innerHTML = "";
+
+      if (posts.length === 0) {
+        postsList.textContent = "No posts yet. Add the first one!";
+        return;
+      }
+
+      posts.forEach(function(post) {
+        const article = document.createElement("article");
+        article.className = "post";
+
+        const title = document.createElement("h3");
+        title.textContent = post.title;
+
+        const date = document.createElement("p");
+        date.className = "post-date";
+        date.textContent = post.date;
+
+        const message = document.createElement("p");
+        message.textContent = post.message;
+
+        article.append(title, date, message);
+        postsList.appendChild(article);
+      });
+    }
+
+    postForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("post-title").value.trim();
+      const message = document.getElementById("post-message").value.trim();
+
+      if (!title || !message) return;
+
+      posts.unshift({
+        title: title,
+        message: message,
+        date: new Date().toLocaleString()
+      });
+
+      localStorage.setItem("uzimationsPosts", JSON.stringify(posts));
+      postForm.reset();
+      displayPosts();
+    });
+
+    displayPosts();
+  </script>
+</body>
+</html>

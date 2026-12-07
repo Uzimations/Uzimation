@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f0f8;
+  color: #292638;
+}
+
+header {
+  min-height: 260px;
+  background:
+    linear-gradient(rgba(25, 18, 45, 0.35), rgba(25, 18, 45, 0.6)),
+    url("uzi-banner.jpg") center 35% / cover no-repeat;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1,
+header p {
+  color: #fff;
+  text-shadow:
+    2px 2px 5px #171322,
+    0 0 12px #171322;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+}
+
+header p {
+  font-size: 1.1rem;
+}
+
+nav {
+  background: #39354f;
+  padding: 12px;
+  text-align: center;
+}
+
+nav button {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 8px 10px;
+  margin: 2px 5px;
+  font: inherit;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.selected {
+  color: #e2d5ff;
+  text-decoration: underline;
+}
+
+main {
+  max-width: 800px;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+section {
+  background: #fff;
+  color: #292638;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+}
+
+h2 {
+  color: #524b82;
+}
+
+.coming-soon {
+  background: #fff3cd;
+  border-left: 5px solid #f0ad4e;
+  color: #292638;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.note {
+  color: #666;
+  font-style: italic;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  font: inherit;
+  color: #292638;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button[type="submit"] {
+  background: #524b82;
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background: #39354f;
+}
+
+.post {
+  border-top: 1px solid #ddd;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.post-date {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+footer {
+  background: #26233a;
+  color: #fff;
+  text-align: center;
+  padding: 16px;
+  margin-top: 30px;
+}
