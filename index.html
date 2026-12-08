@@ -37,6 +37,26 @@
       object-fit: cover;
       margin: 0 auto;
     }
+
+    /* Styling for the clickable link buttons */
+    .btn-link {
+      display: inline-block;
+      padding: 8px 14px;
+      margin: 5px 5px 5px 0;
+      background-color: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .btn-link:hover {
+      background-color: #555;
+    }
+
+    .video-list li {
+      margin-bottom: 10px;
+    }
   </style>
 </head>
 
@@ -49,7 +69,7 @@
   <nav>
     <button class="selected" onclick="showPage('home', this)">Home</button>
     <button onclick="showPage('videos', this)">Videos</button>
-    <button onclick="showPage('music', this)">We Know Your Fears</button>
+    <button onclick="showPage('socials', this)">Social Media</button>
     <button onclick="showPage('posts', this)">Posts</button>
     <button onclick="showPage('gaming', this)">Gaming</button>
   </nav>
@@ -60,7 +80,7 @@
       <section>
         <h2>About the Channel</h2>
         <p>
-Hello welcome to Uzimations lts about animation about Fnaf and other stuff and about some games too but if l dont upload a long time lts school work probaly or a animation
+          Hello welcome to Uzimations lts about animation about Fnaf and other stuff and about some games too but if l dont upload a long time lts school work probaly or a animation
         </p>
       </section>
 
@@ -71,10 +91,6 @@ Hello welcome to Uzimations lts about animation about Fnaf and other stuff and a
           <li>Gaming Videos</li>
           <li>Member's Exclusives</li>
         </ul>
-
-        <div class="coming-soon">
-          <strong>Coming soon:</strong> We know your fears Trailer
-        </div>
       </section>
     </div>
 
@@ -82,25 +98,59 @@ Hello welcome to Uzimations lts about animation about Fnaf and other stuff and a
     <div id="videos" class="page">
       <section>
         <h2>Videos</h2>
-        <div class="coming-soon">
-          <strong>Coming soon:</strong> We know your fears Trailer!
-        </div>
+        <ol class="video-list">
+          <li>
+            Video #1 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+          <li>
+            Video #2 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+          <li>
+            Video #3 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Most Popular Videos</h2>
+        <ol class="video-list">
+          <li>
+            Popular Video #1 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+          <li>
+            Popular Video #2 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+          <li>
+            Popular Video #3 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+          <li>
+            Popular Video #4 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+          <li>
+            Popular Video #5 - Title Here 
+            <a href="#" target="_blank" class="btn-link">Watch Video</a>
+          </li>
+        </ol>
       </section>
     </div>
 
-    <!-- MUSIC -->
-    <div id="music" class="page">
+    <!-- SOCIAL MEDIA -->
+    <div id="socials" class="page">
       <section>
-        <h2>Songs for We Know Your Fears</h2>
-        <ol>
-          <li>Afton Family Remix by APangrypiggy</li>
-          <li> lts be soon long remix by APangrypiggy</li>
-          <li>Revenge by  Rezyon & ZombieWarsSMT</li>
-          <li>let me out by APangrypiggy</li>
-          <li>We know what scares you</li>
-        </ol>
-
-        <p class="note">The song choices may change.</p>
+        <h2>Social Media</h2>
+        <p>Follow me and join the community on my socials!</p>
+        <div>
+          <a href="#" target="_blank" class="btn-link">YouTube</a>
+          <a href="#" target="_blank" class="btn-link">TikTok</a>
+          <a href="#" target="_blank" class="btn-link">Discord</a>
+        </div>
       </section>
     </div>
 
